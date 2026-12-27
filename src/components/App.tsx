@@ -204,12 +204,12 @@ export function App() {
           <>
             <PaTicker sim={sim} />
             <div className="floating-cards"><EventCards sim={sim} limit={3} onAct={act} onLocate={locate} /></div>
-            <div className="zoom" role="group" aria-label="Camera">
-              <button onClick={() => rendererRef.current?.zoomBy(1.35)} aria-label="Zoom in"><Icon name="plus" size={16} width={2.8} /></button>
-              <button onClick={() => rendererRef.current?.zoomBy(1 / 1.35)} aria-label="Zoom out"><Icon name="minus" size={16} width={2.8} /></button>
-              <button onClick={() => rendererRef.current?.fit()} aria-label="Recenter"><Icon name="target" size={16} width={2.4} /></button>
+            <div className="zoom" role="group" aria-label="카메라">
+              <button onClick={() => rendererRef.current?.zoomBy(1.35)} aria-label="확대"><Icon name="plus" size={16} width={2.8} /></button>
+              <button onClick={() => rendererRef.current?.zoomBy(1 / 1.35)} aria-label="축소"><Icon name="minus" size={16} width={2.8} /></button>
+              <button onClick={() => rendererRef.current?.fit()} aria-label="화면 중앙"><Icon name="target" size={16} width={2.4} /></button>
             </div>
-            {paused && playing && <button className="paused" onClick={() => setPaused(false)}><b>Paused</b>You can still give orders. Space to resume.</button>}
+            {paused && playing && <button className="paused" onClick={() => setPaused(false)}><b>일시정지</b>지시는 계속 내릴 수 있어요. Space로 재개합니다.</button>}
           </>
         )}
       </div>
@@ -217,9 +217,9 @@ export function App() {
         <>
           <QuickBar sim={sim} selected={crewSel} dragging={!!drag} onRole={(r) => crewSel && setRole(crewSel.id, r)} onCoffee={() => buy('coffee')} />
           <aside className="sidebar">
-            <div className="safe"><span>In the safe</span><b>{dollars(sim.bank)}</b></div>
+            <div className="safe"><span>금고</span><b>{dollars(sim.bank)}</b></div>
             <div className="tabs" role="tablist">
-              {([['crew', 'Crew'], ['upgrades', 'Upgrades'], ['log', 'Events']] as const).map(([id, label]) => (
+              {([['crew', '직원'], ['upgrades', '업그레이드'], ['log', '이벤트']] as const).map(([id, label]) => (
                 <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>
                   {label}
                   {id === 'log' && urgent > 0 && <em>{urgent}</em>}
@@ -239,7 +239,7 @@ export function App() {
       {!inGame && (
         <>
           <TitleOverlay save={save} onNew={() => launch(null)} onContinue={() => launch(loadSave().run)} />
-          <button className={`iconbtn title-mute ${muted ? 'off' : ''}`} onClick={toggleMute} aria-label={muted ? 'Unmute' : 'Mute'}><Icon name={muted ? 'mute' : 'sound'} size={19} /></button>
+          <button className={`iconbtn title-mute ${muted ? 'off' : ''}`} onClick={toggleMute} aria-label={muted ? '소리 켜기' : '음소거'}><Icon name={muted ? 'mute' : 'sound'} size={19} /></button>
           <footer className="badge corner">{BADGE}</footer>
         </>
       )}

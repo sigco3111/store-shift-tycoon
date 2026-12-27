@@ -21,7 +21,7 @@ export function EventCards({ sim, limit, onAct, onLocate }: { sim: Simulation; l
     <div className="cards">
       {list.map((e) => (
         <article key={e.id} className={`card ev-${e.type} ${e.acted ? 'acted' : ''}`}>
-          <button className="card-main" onClick={() => onLocate(e.x, e.y)} title="Show on the floor">
+          <button className="card-main" onClick={() => onLocate(e.x, e.y)} title="매장에서 보기">
             <span className="card-icon"><Icon name={EVENT_ICON[e.type]} size={18} width={2.5} /></span>
             <span className="card-copy"><b>{e.title}</b><span>{e.text}</span></span>
           </button>
@@ -38,7 +38,7 @@ export function QuickBar({ sim, selected, dragging, onRole, onCoffee }: { sim: S
   const cooling = sim.coffeeCooldown > 0;
   return (
     <div className={`quickbar ${dragging ? 'dragging' : ''}`}>
-      <span className="quick-who">{selected ? <><b>{selected.name}</b><span>{selected.status}</span></> : <><b>Pick a crew member</b><span>then choose a job, or drag them to one</span></>}</span>
+      <span className="quick-who">{selected ? <><b>{selected.name}</b><span>{selected.status}</span></> : <><b>직원을 고르세요</b><span>그다음 직무를 고르거나 끌어다 놓으세요</span></>}</span>
       <div className="quick-roles">
         {ROLES.map((r, i) => (
           <button key={r.id} data-role={r.id} className={`rolebtn ${selected?.role === r.id ? 'on' : ''}`} style={{ '--c': r.color, '--d': r.dark } as React.CSSProperties}
@@ -49,7 +49,7 @@ export function QuickBar({ sim, selected, dragging, onRole, onCoffee }: { sim: S
           </button>
         ))}
       </div>
-      <button className="coffeebtn" disabled={cooling || sim.bank < cost} onClick={onCoffee} title="Crew Energy Coffee: full stamina and a speed boost">
+      <button className="coffeebtn" disabled={cooling || sim.bank < cost} onClick={onCoffee} title="직원 에너지 커피: 스태미나 회복과 속도 증가">
         <Icon name="coffee" size={20} width={2.3} />
         <span>{cooling ? `${Math.ceil(sim.coffeeCooldown)}s` : `$${cost}`}</span>
         {cooling && <i style={{ height: `${(sim.coffeeCooldown / COFFEE_COOLDOWN) * 100}%` }} />}

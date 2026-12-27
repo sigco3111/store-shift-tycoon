@@ -38,8 +38,8 @@ export function paintFloor(c: Ctx) {
     ground(c, 'rgba(255,255,255,.8)', x + 0.79, 19.9, 0.07, 3);
   }
   ground(c, 'rgba(63,143,201,.75)', 17.3, 16.62, 2.8, 1.15);
-  planeText(c, 'PICKUP', 18.7, 17.2, 0, 'floor', `800 18px ${FONT}`, '#fff');
-  planeText(c, 'IN', 4.95, 16.28, 0, 'floor', `800 11px ${FONT}`, '#5f6d5d');
+  planeText(c, '픽업', 18.7, 17.2, 0, 'floor', `800 18px ${FONT}`, '#fff');
+  planeText(c, '입구', 4.95, 16.28, 0, 'floor', `800 11px ${FONT}`, '#5f6d5d');
   for (const k of CORRALS) ground(c, 'rgba(255,220,90,.28)', k.x - 0.55, 19.75, 1.1, 3.1);
 
   // Sidewalk
@@ -64,7 +64,7 @@ export function paintFloor(c: Ctx) {
   zone('rgba(242,176,30,.2)', 0, 10, 3.6, 3.8);
   // entry mats
   ground(c, '#4a5058', 4.05, 13.9, 1.9, 1.1);
-  planeText(c, 'WELCOME', 5, 14.45, 0, 'floor', `800 12px ${FONT}`, 'rgba(255,255,255,.75)');
+  planeText(c, '환영합니다', 5, 14.45, 0, 'floor', `800 12px ${FONT}`, 'rgba(255,255,255,.75)');
   ground(c, '#4a5058', 10.05, 14.2, 1.9, 0.8);
   // aisle numbers
   const aisle = (n: number, x: number, y: number) => {
@@ -117,17 +117,17 @@ export function paintFloor(c: Ctx) {
   wallTop(-0.25, -0.25, 20.25, 0.25);
   wallTop(-0.25, 0, 0.25, 15.4);
   faceY(c, '#d9c79f', -0.25, 0, 15.4, 0, H);
-  planeText(c, 'FRESH BAKED, MOSTLY TODAY', 4, 0, H - 14, 'y', `800 11px ${FONT}`, '#fff6dc');
-  planeText(c, 'FRESH-ISH MARKET', 14, 0, H - 14, 'y', `800 13px ${FONT}`, '#ffd65c');
-  planeText(c, 'LOCALLY GROWN (EARTH)', 0, 5.4, H - 14, 'x', `800 11px ${FONT}`, '#fff6dc');
-  planeText(c, 'CUSTOMER SERVICE', 0, 12, H - 14, 'x', `800 11px ${FONT}`, '#fff6dc');
+  planeText(c, '오늘 구운 빵, 대체로', 4, 0, H - 14, 'y', `800 11px ${FONT}`, '#fff6dc');
+  planeText(c, '싱싱한 마트', 14, 0, H - 14, 'y', `800 13px ${FONT}`, '#ffd65c');
+  planeText(c, '지역산 (지구)', 0, 5.4, H - 14, 'x', `800 11px ${FONT}`, '#fff6dc');
+  planeText(c, '고객 서비스', 0, 12, H - 14, 'x', `800 11px ${FONT}`, '#fff6dc');
   // wall art: fruit and a poster
   const fruit = (y: number, col: string) => { const X = ix(0, y); const Y = iy(0, y, 42); dot(c, col, X, Y, 8, 9); dot(c, '#4c9f3b', X + 2, Y - 9, 4, 2); };
   fruit(3.6, '#e2492f'); fruit(4.7, '#f28c28'); fruit(5.8, '#f2c230'); fruit(6.900, '#7dbb42'); fruit(8, '#8a4f9e');
   faceX(c, '#fff8e8', 0, 9.6, 11, 28, 54);
-  planeText(c, 'EMPLOYEE', 0, 10.3, 48, 'x', `700 6.5px ${FONT}`, '#8a6b40');
-  planeText(c, 'OF THE MONTH', 0, 10.3, 42, 'x', `700 5.5px ${FONT}`, '#8a6b40');
-  planeText(c, 'the floor buffer', 0, 10.3, 34, 'x', `italic 6px ${FONT}`, '#c2503f');
+  planeText(c, '이달의', 0, 10.3, 48, 'x', `700 6.5px ${FONT}`, '#8a6b40');
+  planeText(c, '직원', 0, 10.3, 42, 'x', `700 5.5px ${FONT}`, '#8a6b40');
+  planeText(c, '바닥 광택기', 0, 10.3, 34, 'x', `italic 6px ${FONT}`, '#c2503f');
 
   // Backroom walls
   faceY(c, '#c9c5ba', 20.3, 24.1, 0, 0, 58);

@@ -11,11 +11,11 @@ export function ShiftReport({ sim, onBuy, onNext }: { sim: Simulation; onBuy: (i
   const s = r.stats;
   const next = shiftDef(r.shift + 1);
   return (
-    <div className="modal" role="dialog" aria-modal="true" aria-label="End of shift report">
+    <div className="modal" role="dialog" aria-modal="true" aria-label="교대 마감 보고서">
       <div className="report">
         <section className="receipt">
           <header>
-            <h2>Shift {r.shift} Report</h2>
+            <h2>{r.shift}교대 보고서</h2>
             <p>{r.shiftName}</p>
           </header>
           <div className="stars" role="img" aria-label={`${r.stars} out of 5 stars`}>
@@ -24,31 +24,31 @@ export function ShiftReport({ sim, onBuy, onNext }: { sim: Simulation; onBuy: (i
           <p className="verdict">{r.verdict}</p>
           <dl>
             <Row k={`Revenue (goal ${dollars(r.goal)})`} v={money(s.revenue)} strong />
-            <Row k="Cost of goods" v={money(-(s.revenue - s.gross))} />
-            <Row k="Crew wages" v={money(-s.wages)} />
-            <Row k="Dock and lot bonuses" v={money(s.bonus)} />
-            <Row k={`DM walk ${s.dm === 'none' ? '' : `(${s.dmScore}/6)`}`} v={s.dm === 'pass' ? money(s.dmBonus) : s.dm === 'fail' ? '“Hmm.”' : 'No visit'} />
-            <Row k="Shift profit" v={money(r.profit)} strong />
+            <Row k="상품 원가" v={money(-(s.revenue - s.gross))} />
+            <Row k="직원 인건비" v={money(-s.wages)} />
+            <Row k="하역·주차장 보너스" v={money(s.bonus)} />
+            <Row k={`DM walk ${s.dm === 'none' ? '' : `(${s.dmScore}/6)`}`} v={s.dm === 'pass' ? money(s.dmBonus) : s.dm === 'fail' ? '“음.”' : '방문 없음'} />
+            <Row k="교대 이익" v={money(r.profit)} strong />
           </dl>
           <dl>
-            <Row k="Satisfaction" v={`${Math.round(r.satisfaction)}%`} />
-            <Row k="Average line wait" v={`${r.avgWait.toFixed(1)} sec`} />
-            <Row k="Shoppers served" v={String(s.served)} />
-            <Row k="Stormed out" v={String(s.stormed)} />
-            <Row k="Online orders on time" v={`${s.onTime} of ${s.onTime + s.late}`} />
-            <Row k="Spills mopped" v={`${s.spillsMopped} of ${s.spillsTotal}`} />
-            <Row k="Carts brought in" v={String(s.cartsReturned)} />
-            <Row k="Go-backs reshelved" v={String(s.goBacksCleared)} />
+            <Row k="만족도" v={`${Math.round(r.satisfaction)}%`} />
+            <Row k="평균 대기 시간" v={`${r.avgWait.toFixed(1)} sec`} />
+            <Row k="응대한 손님" v={String(s.served)} />
+            <Row k="분노 이탈" v={String(s.stormed)} />
+            <Row k="온라인 정시 처리" v={`${s.onTime} of ${s.onTime + s.late}`} />
+            <Row k="닦은 바닥" v={`${s.spillsMopped} of ${s.spillsTotal}`} />
+            <Row k="회수한 카트" v={String(s.cartsReturned)} />
+            <Row k="정리한 되돌림 상품" v={String(s.goBacksCleared)} />
           </dl>
           <p className={`best ${r.newBest ? 'new' : ''}`}>{r.newBest ? `New best shift: ${money(r.best)}` : `Best shift: ${money(r.best)}`}</p>
           <div className="barcode" aria-hidden="true" />
         </section>
         <section className="shop">
-          <header><h2>Spend it before corporate does</h2><p><b>{dollars(sim.bank)}</b> in the safe</p></header>
+          <header><h2>본사가 가져가기 전에 쓰세요</h2><p><b>{dollars(sim.bank)}</b> in the safe</p></header>
           <div className="shop-list"><UpgradePanel sim={sim} onBuy={onBuy} shopOnly /></div>
           <div className="nextup">
             <p><b>Tomorrow: {next.name}</b>{next.blurb}</p>
-            <button className="big" onClick={onNext}>Start Next Shift</button>
+            <button className="big" onClick={onNext}>다음 교대 시작</button>
           </div>
         </section>
       </div>

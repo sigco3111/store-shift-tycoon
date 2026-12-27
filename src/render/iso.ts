@@ -73,7 +73,7 @@ export function planeText(c: Ctx, text: string, x: number, y: number, z: number,
   c.fillText(text, 0, 0);
   c.restore();
 }
-export const FONT = '"Trebuchet MS", "Avenir Next", "Segoe UI", system-ui, sans-serif';
+export const FONT = '"Trebuchet MS", "Avenir Next", "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif';
 export function roundRect(c: Ctx, x: number, y: number, w: number, h: number, r: number) {
   c.beginPath();
   c.roundRect(x, y, w, h, r);

@@ -55,7 +55,7 @@ export function drawDry(c: Ctx, i: number, j: number, fill: number, last: boolea
   if (last) {
     faceY(c, '#fff4d6', x0, x1, j + 1, 0, 45);
     faceY(c, '#e2492f', x0, x1, j + 1, 34, 45);
-    planeText(c, 'SALE', i + 0.5, j + 1, 39.5, 'y', `800 8px ${FONT}`, '#fff');
+    planeText(c, '세일', i + 0.5, j + 1, 39.5, 'y', `800 8px ${FONT}`, '#fff');
     for (let r = 0; r < 3; r++) for (let k = 0; k < 3; k++) if (hash(i + k, r, 8) < fill + 0.15) faceY(c, col('dry', i, r, k + 5), x0 + 0.05 + k * 0.22, x0 + 0.23 + k * 0.22, j + 1.005, 3 + r * 10, 11 + r * 10);
   }
 }
@@ -222,8 +222,8 @@ export function drawTruck(c: Ctx, x: number) {
   for (const a of [0.5, 1.1, 3.6]) dot(c, '#1f2226', ix(x + a, y + 1.75), iy(x + a, y + 1.75, 6), 7, 8);
   box(c, '#f4efe2', x, y, 2.95, 1.7, 50, 9);
   faceY(c, '#2c7a56', x, x + 2.95, y + 1.701, 14, 24);
-  planeText(c, 'FRESH-ISH', x + 1.45, y + 1.71, 44, 'y', `800 17px ${FONT}`, '#2c7a56');
-  planeText(c, 'It was cold when we left', x + 1.45, y + 1.71, 30, 'y', `italic 700 7px ${FONT}`, '#c2503f');
+  planeText(c, '싱싱함', x + 1.45, y + 1.71, 44, 'y', `800 17px ${FONT}`, '#2c7a56');
+  planeText(c, '떠날 때는 차가웠어요', x + 1.45, y + 1.71, 30, 'y', `italic 700 7px ${FONT}`, '#c2503f');
   box(c, '#d9412b', x + 3.02, y + 0.1, 0.95, 1.5, 33, 7);
   faceX(c, '#9fd0e4', x + 3.975, y + 0.2, y + 1.5, 24, 37);
   faceY(c, '#9fd0e4', x + 3.3, x + 3.85, y + 1.602, 24, 36);

@@ -32,22 +32,22 @@ export const emptyStats = (): Stats => ({
 });
 
 const EVENT_COPY: Record<EventType, [string, string]> = {
-  spill: ['Cleanup on Aisle', ''],
-  price: ['Price Check on Register', 'The label says “?”. Approve a price so the line can move.'],
-  rush: ['5 PM Commuter Rush!', 'A wave of tired people who all forgot about dinner.'],
-  truck: ['Delivery Truck Arrived!', 'Fresh pallets at the dock. Unload for a fast restock and bonus margin.'],
-  surge: ['Online Pickup Surge!', 'A burst of curbside orders. The timers are already ticking.'],
-  corral: ['Cart Corral Overflow!', 'Stray carts everywhere, some from other stores. Tap them or send a pusher.'],
-  dm: ['Surprise District Manager Walk!', 'Checking shelves, spills, lines, carts and go-backs. Act natural.'],
+  spill: ['통로 청소', ''],
+  price: ['Price Check on Register', '라벨에 가격이 “?”로 찍혔어요. 가격을 승인해야 줄이 움직입니다.'],
+  rush: ['오후 5시 퇴근 러시!', '저녁거리를 깜빡한 피곤한 사람들이 몰려옵니다.'],
+  truck: ['배송 트럭 도착!', '하역장에 새 팔레트가 왔어요. 빨리 내리면 재고 회전과 마진 보너스가 붙습니다.'],
+  surge: ['온라인 픽업 폭주!', '커브사이드 주문이 한꺼번에 들어왔어요. 타이머는 이미 돌고 있습니다.'],
+  corral: ['카트 집합소 포화!', '카트가 사방에 널려 있어요. 옆 마트 카트까지 있습니다. 직접 누르거나 담당을 보내세요.'],
+  dm: ['깜짝 지역 매니저 점검!', '진열, 바닥, 계산 줄, 카트, 되돌림 상품을 살핍니다. 아무 일 없는 척하세요.'],
 };
 export const EVENT_ACTION: Record<EventType, [string, string]> = {
-  spill: ['Send a mop', 'Mop on the way'],
-  price: ['Approve $3.49', 'Approved'],
-  rush: ['Hand out samples', 'Samples served'],
-  truck: ['Send an unloader', 'Unloader sent'],
-  surge: ['Text: “+15 sec!”', 'Time bought'],
-  corral: ['Send a runner', 'Runner sent'],
-  dm: ['Offer a coffee', 'Schmoozed'],
+  spill: ['대걸레 보내기', '대걸레 투입'],
+  price: ['$3.49 승인', '승인 완료'],
+  rush: ['시식 나눠주기', '시식 배포 완료'],
+  truck: ['하역 담당 보내기', '하역 담당 출동'],
+  surge: ['문자: “+15초!”', '시간 벌었어요'],
+  corral: ['러너 보내기', '러너 출동'],
+  dm: ['커피 한 잔 드리기', '분위기 정리'],
 };
 
 interface Scripted { t: number; type: EventType }
@@ -147,7 +147,7 @@ export class Simulation {
     const crew: Crew = {
       ...walker(spot.x, spot.y), id: this.uid++, name: c.name, trait: c.trait, quirk: c.quirk, look: { ...c.look, hat: null }, role: c.role,
       focus: null, speed: c.speed, stamina: c.stamina ?? 100, level: c.level, xp: c.xp, wage: c.wage, job: null, dispatched: false,
-      timer: 0, working: false, status: 'Clocking in',
+      timer: 0, working: false, status: '출근 중',
     };
     this.crew.push(crew);
     return crew;
@@ -218,7 +218,7 @@ export class Simulation {
       ...(this.shift >= 4 ? [{ t: 36 + j(), type: 'corral' as const }, { t: 52 + j(), type: 'rush' as const }] : []),
     ];
     const def = shiftDef(this.shift);
-    this.announce(`Good morning, team! Shift ${this.shift}: ${def.name}. ${def.blurb}`, false);
+    this.announce(`좋은 아침입니다! ${this.shift}교대: ${def.name}. ${def.blurb}`, false);
     if (!this.demo) this.sound('shiftStart');
   }
 
@@ -317,7 +317,7 @@ export class Simulation {
     if (this.demo && this.time > PHASES[2].end) { this.time = 20; this.lastPhase = 0; this.script = [{ t: 26, type: 'spill' }, { t: 45, type: 'truck' }, { t: 60, type: 'surge' }, { t: 90, type: 'corral' }]; this.nextRandom = 40; this.nextOrder = 24; }
     if (this.phase !== this.lastPhase) {
       this.lastPhase = this.phase;
-      if (this.phase !== 2) this.announce(this.phase === 1 ? 'It’s the Lunch Rush! The deli line has become sentient.' : 'We close soon. Please bring your final selections, and your final jokes, up front.', false);
+      if (this.phase !== 2) this.announce(this.phase === 1 ? '점심 러시예요! 델리 줄이 스스로 생각하기 시작했습니다.' : '곧 문을 닫아요. 마지막 장바구니와 마지막 농담을 계산대로 가져와 주세요.', false);
       this.note(`${PHASES[this.phase].name} begins`);
     }
     const wages = this.crew.reduce((a, c) => a + c.wage, 0) * PAID_HOURS * (dt / SHIFT_LENGTH);
@@ -366,8 +366,8 @@ export class Simulation {
       this.mood(-0.2 * dt);
       if (!this.overflowWarned) {
         this.overflowWarned = true;
-        this.announce('Go-backs are overflowing at Customer Service. Someone put a live lobster in there.', true);
-        this.note('Go-backs bins are overflowing. Send a Stocker to the desk.', 'bad');
+        this.announce('고객서비스 데스크에 되돌림 상품이 넘쳤어요. 누군가 살아있는 랍스터까지 넣어뒀습니다.', true);
+        this.note('되돌림 상품 바구니가 넘쳤어요. 진열 담당을 데스크로 보내세요.', 'bad');
         this.sound('alert');
       }
     } else if (this.goBacks.length < 8) this.overflowWarned = false;
@@ -376,8 +376,8 @@ export class Simulation {
       this.noCartWarned -= dt;
       if (this.noCartWarned <= 0) {
         this.noCartWarned = 25;
-        this.note('The cart bay is empty. Send a Cart Pusher.', 'bad');
-        this.pop(2, 14.4, 'Out of carts!', '#ff8a70', true);
+        this.note('카트 보관대가 비었어요. 카트 담당을 보내세요.', 'bad');
+        this.pop(2, 14.4, '카트가 없어요!', '#ff8a70', true);
         this.sound('alert');
       }
     }
@@ -530,7 +530,7 @@ export class Simulation {
       this.addGoBacks(c.basket.map((b) => b.dept));
       c.basket = [];
       this.say(c, pick(LINES.storm), 'mad', 3.4);
-      this.pop(c.x, c.y, items ? `Walked out! ${items} go-backs` : 'Walked out!', '#ff8a70');
+      this.pop(c.x, c.y, items ? `Walked out! ${items} go-backs` : '그냥 나가버렸어요!', '#ff8a70');
       this.note(`${c.kind} walked out${items ? ` and dumped ${items} items` : ''}`, 'bad');
       this.sound('bad');
     }
@@ -608,7 +608,7 @@ export class Simulation {
           c.mood -= 13;
           this.mood(-0.7);
           this.say(c, `No ${DEPTS[dept].units}?!`, 'mad');
-          this.pop(c.x, c.y, 'Out of stock', '#ff8a70');
+          this.pop(c.x, c.y, '재고 없음', '#ff8a70');
         }
         this.nextStop(c);
         break;
@@ -621,7 +621,7 @@ export class Simulation {
           const i = Math.floor(Math.random() * c.basket.length);
           const [item] = c.basket.splice(i, 1);
           this.addGoBacks([item.dept]);
-          this.pop(c.x, c.y, 'Changed my mind', '#ffd98a');
+          this.pop(c.x, c.y, '생각이 바뀌었대요', '#ffd98a');
         }
         c.state = 'queue';
         c.wait = 0;
@@ -703,7 +703,7 @@ export class Simulation {
     this.pop(x, y, `+${money(total)}`, '#b8f59a', total > 90);
     this.burst(x, y, ['#ffd447', '#fff2b0', '#7ddc6a'], 8, 26);
     this.sound('chaching');
-    if (Math.random() < 0.3) this.say(c, c.mood > 70 ? pick(LINES.happy) : 'Finally.', 'talk');
+    if (Math.random() < 0.3) this.say(c, c.mood > 70 ? pick(LINES.happy) : '드디어.', 'talk');
     this.leave(c, false);
   }
 
@@ -823,7 +823,7 @@ export class Simulation {
       if (c.t > 1.6 && o) {
         o.state = 'done';
         c.t = 0;
-        this.pop(18.6, 15.6, 'Thanks! Trunk’s open', '#cfe9ff');
+        this.pop(18.6, 15.6, '고마워요! 트렁크 열었어요', '#cfe9ff');
         this.burst(18.6, 16, ['#cfe9ff', '#fff'], 5);
       } else if (!staged && c.t > 2) this.curb = { ...c, phase: 'out', t: 0 };
     } else if (c.phase === 'out' && c.t > 1.8) this.curb = null;
@@ -846,7 +846,7 @@ export class Simulation {
     if (this.time > this.nextOrder && this.time < LAST_ARRIVAL - 8) {
       this.addOrder();
       this.nextOrder = this.time + rand(20, 27) / this.def.rate;
-      this.pop(18.5, 11, 'New online order', '#cfe9ff');
+      this.pop(18.5, 11, '새 온라인 주문', '#cfe9ff');
       this.sound('pop');
     }
     for (const o of this.orders) {
@@ -857,7 +857,7 @@ export class Simulation {
         this.stats.late++;
         this.mood(-3);
         this.note(`${o.customer}’s pickup order is late`, 'bad');
-        this.pop(18.5, 11.5, 'Order late!', '#ff8a70', true);
+        this.pop(18.5, 11.5, '주문 지연!', '#ff8a70', true);
         this.sound('bad');
       }
       if (o.timeLeft < -30) {
@@ -889,9 +889,9 @@ export class Simulation {
     c.xp -= need;
     c.level++;
     c.wage += 1;
-    this.pop(c.x, c.y, `${c.name.split(' ')[0]} is level ${c.level}!`, '#ffe27a', true);
+    this.pop(c.x, c.y, `${c.name.split(' ')[0]} 레벨 ${c.level} 달성!`, '#ffe27a', true);
     this.burst(c.x, c.y, ['#ffe27a', '#ff9f5a', '#8fe388', '#8fd0ff'], 22, 34);
-    this.note(`${c.name} reached level ${c.level}`, 'good');
+    this.note(`${c.name} 레벨 ${c.level} 달성`, 'good');
     this.sound('levelup');
   }
 
@@ -1037,15 +1037,15 @@ export class Simulation {
         c.working = true;
         this.face(c, 0, 1);
       }
-      c.status = arrived ? 'On break' : 'Heading to break';
-      if (c.stamina >= (c.dispatched ? 100 : 72)) { this.endJob(c); this.say(c, 'Back at it!', 'talk', 1.4); }
+      c.status = arrived ? '휴식 중' : '휴식하러 이동';
+      if (c.stamina >= (c.dispatched ? 100 : 72)) { this.endJob(c); this.say(c, '복귀!', 'talk', 1.4); }
       return;
     }
     c.stamina = clamp(c.stamina - (busy ? 0.72 : 0.12) * (t?.drain ?? 1) * dt, 0, 100);
     if (c.stamina <= 0) {
       this.endJob(c);
       this.startJob(c, { k: 'break' });
-      this.say(c, 'I need five minutes', 'mad');
+      this.say(c, '5분만 쉴게요', 'mad');
       this.note(`${c.name} is worn out and took a break`, 'bad');
       return;
     }
@@ -1055,7 +1055,7 @@ export class Simulation {
       c.working = false;
       const next = this.pickJob(c);
       if (next) { this.startJob(c, next); return; }
-      c.status = c.role === 'bagger' ? 'Needs an open register' : c.role === 'cashier' ? 'All registers staffed' : 'Looking for work';
+      c.status = c.role === 'bagger' ? '열린 계산대 필요' : c.role === 'cashier' ? '모든 계산대 근무 중' : '할 일 찾는 중';
       c.timer -= dt;
       if (arrived && c.timer <= 0) {
         c.timer = rand(2.5, 5);
@@ -1070,7 +1070,7 @@ export class Simulation {
     switch (job.k) {
       case 'post': {
         const l = this.lanes[job.lane];
-        c.status = `${c.role === 'cashier' ? 'Ringing' : 'Bagging'} at Register ${job.lane + 1}`;
+        c.status = `${c.role === 'cashier' ? '계산 중' : '포장 중'} · ${job.lane + 1}번 계산대`;
         if (arrived) this.face(c, c.role === 'cashier' ? 1 : 0, c.role === 'cashier' ? 0 : -1);
         // Baggers follow the work unless pinned to a lane.
         if (c.role === 'bagger' && l.cashier === null && Math.random() < dt) this.endJob(c);
@@ -1079,7 +1079,7 @@ export class Simulation {
       }
       case 'spill': {
         const s = this.spills.find((x) => x.id === job.id);
-        c.status = 'Mopping a spill';
+        c.status = '바닥 닦는 중';
         if (!s) { this.endJob(c); break; }
         if (!arrived) break;
         c.working = true;
@@ -1091,7 +1091,7 @@ export class Simulation {
           this.spills = this.spills.filter((x) => x !== s);
           this.stats.spillsMopped++;
           this.mood(1.6);
-          this.pop(s.x, s.y, 'Mopped!', '#a8ecff', true);
+          this.pop(s.x, s.y, '닦았어요!', '#a8ecff', true);
           this.burst(s.x, s.y, ['#ffffff', '#a8ecff', '#e8fbff'], 16);
           this.note(`${c.name} mopped Aisle ${s.aisle}`, 'good');
           this.gainXp(c, 12);
@@ -1103,7 +1103,7 @@ export class Simulation {
       }
       case 'restock': {
         const d = DEPTS[job.dept];
-        c.status = job.stage === 'fetch' ? `Fetching ${d.name} from the back` : `Stocking ${d.name}`;
+        c.status = job.stage === 'fetch' ? `${d.name} 창고에서 가져오는 중` : `${d.name} 진열 중`;
         if (!arrived) break;
         c.working = true;
         c.timer += dt * this.skill(c, 'stocker');
@@ -1126,7 +1126,7 @@ export class Simulation {
       }
       case 'pallet': {
         const p = this.pallets.find((x) => x.id === job.id);
-        c.status = job.stage === 'load' ? 'Unloading a pallet' : `Rolling stock to ${DEPTS[job.dept].name}`;
+        c.status = job.stage === 'load' ? '팔레트 하역 중' : `${DEPTS[job.dept].name}으로 재고 이동`;
         if (job.stage === 'load' && !p) { this.endJob(c); break; }
         if (!arrived) break;
         c.working = true;
@@ -1150,7 +1150,7 @@ export class Simulation {
         break;
       }
       case 'gobacks': {
-        c.status = job.stage === 'load' ? 'Sorting go-backs' : `Returning ${job.items.length} go-backs`;
+        c.status = job.stage === 'load' ? '되돌림 상품 정리 중' : `되돌림 상품 ${job.items.length}개 반환`;
         if (!arrived) break;
         c.working = true;
         c.timer += dt * this.skill(c, 'stocker');
@@ -1217,9 +1217,9 @@ export class Simulation {
       case 'order': {
         const o = this.orders.find((x) => x.id === job.id);
         if (!o) { this.endJob(c); break; }
-        c.status = job.stage === 'pick' ? `Picking for ${o.customer} (${o.picked}/${o.items.length})` : `Staging ${o.customer}’s order`;
+        c.status = job.stage === 'pick' ? `${o.customer} 주문 피킹 (${o.picked}/${o.items.length})` : `${o.customer} 주문 스테이징`;
         if (!arrived) break;
-        if (job.stage === 'stage' && this.orders.filter((x) => x.state === 'staged').length >= this.stagingCap) { c.status = 'Waiting for rack space'; break; }
+        if (job.stage === 'stage' && this.orders.filter((x) => x.state === 'staged').length >= this.stagingCap) { c.status = '랙 자리 대기 중'; break; }
         c.working = true;
         c.timer += dt * this.skill(c, 'shopper') * (this.upgrades.zebra ? 2 : 1);
         if (job.stage === 'pick' && c.timer > 1) {
@@ -1291,7 +1291,7 @@ export class Simulation {
         this.spills.push(s);
         this.stats.spillsTotal++;
         this.shake = 0.35;
-        const text = { milk: 'A gallon of two-percent has gone zero-percent container.', pickle: 'A jar of dills. The smell has reached Produce.', sauce: 'Marinara. It looks worse than it is.', soda: 'A two-liter went off like a science fair.' }[kind];
+        const text = { milk: '2% 우유 한 통이 0% 용기가 되었습니다.', pickle: '오이 피클 한 병. 냄새가 청과 코너까지 갔어요.', sauce: '마리나라 소스. 보기보다 심각하진 않아요.', soda: '2리터 탄산이 과학경진대회처럼 터졌습니다.' }[kind];
         this.addEvent('spill', s.x, s.y, Infinity, s.id, `Cleanup on Aisle ${a.n}!`, `${text} Shoppers slow down and slip until it’s mopped.`);
         this.burst(s.x, s.y, kind === 'milk' ? ['#fff', '#eef6ff'] : ['#8fae3a', '#d5e07a', '#fff'], 24, 10, 1.3);
         this.sound('splash');
@@ -1302,7 +1302,7 @@ export class Simulation {
         if (!l) return false;
         this.stats.priceChecks++;
         if (this.upgrades.zebra) {
-          this.pop(l.lx + 1, 11.5, 'Zebra says $3.49', '#a8dcff');
+          this.pop(l.lx + 1, 11.5, '스캐너 판독 $3.49', '#a8dcff');
           this.note(`Zebra scanner cleared a price check on Register ${l.id + 1}`, 'good');
           this.sound('ready');
           return true;
@@ -1347,7 +1347,7 @@ export class Simulation {
     if (e.type === 'price') {
       const l = this.lanes[e.ref];
       l.checkId = null;
-      if (good) { this.pop(e.x, e.y, 'Price approved!', '#ffe27a', true); this.burst(e.x, e.y, ['#ffe27a', '#fff'], 10, 30); this.sound('ready'); }
+      if (good) { this.pop(e.x, e.y, '가격 승인!', '#ffe27a', true); this.burst(e.x, e.y, ['#ffe27a', '#fff'], 10, 30); this.sound('ready'); }
     }
   }
 
@@ -1361,13 +1361,13 @@ export class Simulation {
       } else if (e.type === 'corral' && this.strays.length === 0) {
         this.addBonus(40);
         this.mood(2);
-        this.pop(9.5, 17.5, 'Lot cleared! +$40', '#ffe08a', true);
-        this.note('Parking lot cleared of stray carts, +$40', 'good');
+        this.pop(9.5, 17.5, '주차장 정리 완료! +$40', '#ffe08a', true);
+        this.note('주차장 카트 정리 완료, +$40', 'good');
         this.sound('ready');
         this.finishEvent(e.id, true);
       } else if (e.type === 'truck' && this.truck?.phase !== 'in' && !this.pallets.length && e.age > 3) {
         this.mood(2);
-        this.note('Truck fully unloaded', 'good');
+        this.note('트럭 하역 완료', 'good');
         this.finishEvent(e.id, true);
       } else if (e.type === 'surge' && e.age > 3 && !this.orders.some((o) => o.state === 'open')) this.finishEvent(e.id, true);
       else if (e.type === 'dm' && this.inspector) { e.x = this.inspector.x; e.y = this.inspector.y; }
@@ -1401,25 +1401,25 @@ export class Simulation {
         if (!s) return null;
         if (s.crew !== null) { e.acted = true; return this.crew.find((c) => c.id === s.crew) ?? null; }
         const c = this.nearestCrew(s, (x) => x.job?.k !== 'spill');
-        if (!c) { this.pop(s.x, s.y, 'Everyone is on break!', '#ffd98a'); return null; }
-        this.dispatch(c, { k: 'spill', id: s.id }, 'On it! Grabbing the mop');
+        if (!c) { this.pop(s.x, s.y, '모두 휴식 중이에요!', '#ffd98a'); return null; }
+        this.dispatch(c, { k: 'spill', id: s.id }, '바로 갈게요! 대걸레 챙길게요');
         e.acted = true;
         return c;
       }
       case 'truck': {
         const p = this.pallets.find((x) => x.crew === null);
-        if (!p) { this.pop(22.4, 2.4, 'Still backing in…', '#ffd98a'); return null; }
+        if (!p) { this.pop(22.4, 2.4, '아직 후진 중…', '#ffd98a'); return null; }
         const c = this.nearestCrew(p, (x) => x.job?.k !== 'pallet');
         if (!c) return null;
         const low = [...DEPT_IDS].sort((a, b) => this.stock[a] / DEPTS[a].max - this.stock[b] / DEPTS[b].max)[0];
-        this.dispatch(c, { k: 'pallet', id: p.id, stage: 'load', dept: low }, 'Lift with the legs!');
+        this.dispatch(c, { k: 'pallet', id: p.id, stage: 'load', dept: low }, '무릎으로 들어요!');
         e.acted = true;
         return c;
       }
       case 'corral': {
         const c = this.nearestCrew(e, (x) => x.job?.k !== 'carts');
         if (!c || !this.strays.length) return null;
-        this.dispatch(c, { k: 'carts', stage: 'collect', source: 2, count: 0 }, 'Here, carty carty');
+        this.dispatch(c, { k: 'carts', stage: 'collect', source: 2, count: 0 }, '카트야 이리 와');
         e.acted = true;
         return c;
       }
@@ -1427,20 +1427,20 @@ export class Simulation {
         e.acted = true;
         this.customers.forEach((c) => { c.mood = Math.min(100, c.mood + 16); });
         this.mood(1.5);
-        for (const c of this.customers.filter((x) => x.y < 15).slice(0, 14)) { this.pop(c.x, c.y, 'Yum!', '#ffe27a'); this.burst(c.x, c.y, ['#ffb36b', '#ffe27a'], 3, 30, 0.6); }
+        for (const c of this.customers.filter((x) => x.y < 15).slice(0, 14)) { this.pop(c.x, c.y, '냠!', '#ffe27a'); this.burst(c.x, c.y, ['#ffb36b', '#ffe27a'], 3, 30, 0.6); }
         this.sound('ready');
         return null;
       case 'surge':
         e.acted = true;
         this.orders.forEach((o) => { if (o.state === 'open' && !o.late) { o.timeLeft += 15; o.total += 15; } });
-        this.pop(18.6, 11.4, '+15 seconds', '#a8dcff', true);
+        this.pop(18.6, 11.4, '+15초', '#a8dcff', true);
         this.sound('ready');
         return null;
       case 'dm':
         e.acted = true;
         if (this.inspector) {
           this.inspector.schmoozed = true;
-          this.say(this.inspector, 'Is this… oat milk? Lovely', 'talk', 2.6);
+          this.say(this.inspector, '이거… 오트 밀크인가요? 좋네요', 'talk', 2.6);
         }
         this.sound('pop');
         return null;
@@ -1458,12 +1458,12 @@ export class Simulation {
     d.timer = 0;
     const fill = (x: Dept) => this.stock[x] / DEPTS[x].max;
     const stops: { p: Pt; label: string; ok: () => boolean; good: string; bad: string }[] = [
-      { p: { x: 4.4, y: 6 }, label: 'Carts ready', ok: () => this.bay >= 5, good: 'Plenty of carts', bad: 'Where are the carts?' },
-      { p: { x: 8, y: 7.6 }, label: 'Produce full', ok: () => fill('produce') > 0.45, good: 'Crisp lettuce', bad: 'I see bare crates' },
-      { p: { x: 13.3, y: 1.7 }, label: 'Floors clean', ok: () => !this.spills.length, good: 'Spotless floors', bad: 'Is that a puddle?' },
-      { p: { x: 13.6, y: 9 }, label: 'Shelves full', ok: () => DEPT_IDS.every((x) => fill(x) > 0.32), good: 'Full shelves', bad: 'These shelves echo' },
-      { p: { x: 3.6, y: 13.3 }, label: 'Lines short', ok: () => this.avgWait < 13, good: 'Speedy lines', bad: 'These lines…' },
-      { p: { x: 1, y: 18 }, label: 'Go-backs under control', ok: () => this.goBacks.length < 10, good: 'Tidy go-backs', bad: 'Is that a lobster?' },
+      { p: { x: 4.4, y: 6 }, label: '카트 준비', ok: () => this.bay >= 5, good: '카트 넉넉', bad: '카트가 어디 있죠?' },
+      { p: { x: 8, y: 7.6 }, label: '청과 가득', ok: () => fill('produce') > 0.45, good: '싱싱한 상추', bad: '빈 상자가 보여요' },
+      { p: { x: 13.3, y: 1.7 }, label: '바닥 깨끗', ok: () => !this.spills.length, good: '티 하나 없어요', bad: '저거 물웅덩이인가요?' },
+      { p: { x: 13.6, y: 9 }, label: '진열 가득', ok: () => DEPT_IDS.every((x) => fill(x) > 0.32), good: '진열이 꽉 찼네요', bad: '진열대가 텅 비었어요' },
+      { p: { x: 3.6, y: 13.3 }, label: '줄 짧음', ok: () => this.avgWait < 13, good: '줄이 빨라요', bad: '줄이 너무…' },
+      { p: { x: 1, y: 18 }, label: '되돌림 상품 정리됨', ok: () => this.goBacks.length < 10, good: '되돌림 상품 깔끔', bad: '저거 랍스터인가요?' },
     ];
     const s = stops[d.stage];
     const ok = s.ok();
@@ -1491,7 +1491,7 @@ export class Simulation {
       this.sound('fanfare');
     } else {
       this.mood(-6);
-      this.announce('The District Manager has written the word “hmm” and underlined it twice.', false);
+      this.announce('지역 매니저가 “음”이라고 적고 두 번 밑줄을 그었습니다.', false);
       this.note(`DM walk failed ${score}/6`, 'bad');
       this.sound('bad');
     }
@@ -1504,7 +1504,7 @@ export class Simulation {
     const c = this.crew.find((x) => x.id === id);
     if (!c || this.mode !== 'playing') return;
     if (c.role === role && c.focus === focus && c.job && c.job.k !== 'break' && !c.dispatched) {
-      this.say(c, 'Already on it!', 'talk', 1.3);
+      this.say(c, '이미 하고 있어요!', 'talk', 1.3);
       return;
     }
     this.endJob(c);
@@ -1518,7 +1518,7 @@ export class Simulation {
     }
     this.pop(c.x, c.y, `${ROLE_BY_ID[role].short}!`, '#ffffff', true);
     this.burst(c.x, c.y, [ROLE_BY_ID[role].color, '#fff'], 12, 24);
-    this.say(c, pick(['You got it, boss', 'Switching aprons!', 'Yes, chef. I mean boss', 'My time to shine']), 'talk', 1.6);
+    this.say(c, pick(['알겠습니다, 사장님', '앞치마 바꿀게요!', '네, 셰프님. 아니, 사장님', '제가 나설 때네요']), 'talk', 1.6);
     this.sound('click');
   }
 
@@ -1548,7 +1548,7 @@ export class Simulation {
     if (!onBreak) {
       this.startJob(c, { k: 'break' });
       c.dispatched = true;
-      this.say(c, 'Bless you', 'talk', 1.6);
+      this.say(c, '고맙습니다', 'talk', 1.6);
     }
     this.sound('click');
   }
@@ -1561,7 +1561,7 @@ export class Simulation {
     // Send the new hire where the store hurts most.
     const role: Role = count('cashier') < 2 ? 'cashier' : count('stocker') < 2 ? 'stocker' : count('bagger') < 2 ? 'bagger' : count('shopper') < 2 ? 'shopper' : 'stocker';
     const c = this.addCrew({ ...k, role, xp: 0, stamina: 100 }, { x: 4.8, y: 16.4 });
-    this.say(c, 'First day! Where’s the break room?', 'talk', 3);
+    this.say(c, '첫 출근이에요! 휴게실이 어디죠?', 'talk', 3);
     this.pop(c.x, c.y, `${k.name.split(' ')[0]} hired!`, '#ffe27a', true);
     this.burst(c.x, c.y, ['#ffe27a', '#8fe388', '#8fd0ff'], 22, 30);
     this.note(`Hired ${k.name} as ${ROLE_BY_ID[role].name}`, 'good');
@@ -1585,16 +1585,16 @@ export class Simulation {
       for (const c of this.crew) {
         c.stamina = 100;
         if (c.job?.k === 'break') this.endJob(c);
-        this.say(c, pick(['WOOO!', 'I can see time', 'Let’s GO', 'Zoom zoom']), 'talk', 1.8);
+        this.say(c, pick(['우우!', '시간이 보여요', '가자!', '붕붕']), 'talk', 1.8);
         this.burst(c.x, c.y, ['#7a4a26', '#e8c79a', '#fff'], 8, 30);
       }
-      this.note('Energy coffee served. The crew is vibrating.', 'good');
+      this.note('에너지 커피 나왔습니다. 직원들이 진동하고 있어요.', 'good');
     } else {
       this.upgrades[id]++;
       if (id === 'sco') {
         this.syncKiosks();
         const k = this.kiosks.slice(-2);
-        k.forEach((q) => { this.burst(q.x, q.y, ['#ffe27a', '#ff7a59', '#8fd0ff', '#8fe388'], 26, 30, 1.2); this.pop(q.x, q.y, 'New kiosk!', '#ffe27a', true); });
+        k.forEach((q) => { this.burst(q.x, q.y, ['#ffe27a', '#ff7a59', '#8fd0ff', '#8fe388'], 26, 30, 1.2); this.pop(q.x, q.y, '새 셀프 계산대!', '#ffe27a', true); });
       } else if (id === 'staging') {
         this.orders.forEach((o) => { if (o.state === 'open' && !o.late) { o.timeLeft += 14; o.total += 14; } });
         this.burst(19, 12, ['#8fd0ff', '#fff', '#ffe27a'], 30, 30, 1.2);
@@ -1613,8 +1613,8 @@ export class Simulation {
     const s = this.strays[i];
     if (!s) return;
     this.strays.splice(i, 1);
-    if (this.bay < CART_FLEET) { this.bay++; this.pop(s.x, s.y, 'Cart +1', '#ffc98a'); }
-    else { this.addBonus(5); this.pop(s.x, s.y, 'Rival cart, +$5', '#ffe08a'); }
+    if (this.bay < CART_FLEET) { this.bay++; this.pop(s.x, s.y, '카트 +1', '#ffc98a'); }
+    else { this.addBonus(5); this.pop(s.x, s.y, '옆 마트 카트, +$5', '#ffe08a'); }
     this.stats.cartsReturned++;
     this.burst(s.x, s.y, ['#dfe6ea', '#ffb36b'], 8);
     this.sound('carts');
@@ -1648,8 +1648,8 @@ export class Simulation {
       shift: this.shift, shiftName: this.def.name, stats: { ...s }, profit: this.profit, satisfaction: this.satisfaction, avgWait,
       onTimePct: this.onTimePct, goal: this.goal, stars, newBest, best: this.best,
       verdict: [
-        'The store is technically still standing.', 'Corporate would like a word. Possibly several.', 'Solid. The rotisserie chickens salute you.',
-        'Great shift! The break room has cake.', 'Legendary. They’re naming an endcap after you.',
+        '가게는 기술적으로 아직 서 있습니다.', '본사에서 할 말이 있대요. 아마 여러 마디.', '훌륭해요. 로티세리 치킨들이 경례합니다.',
+        '좋은 근무였어요! 휴게실에 케이크가 있어요.', '전설적이에요. 끝 진열대에 당신 이름을 붙인대요.',
       ][stars - 1],
     };
     this.crew.forEach((c) => { c.job = null; c.path = []; });

@@ -33,7 +33,7 @@ export function CrewPanel({ sim, selected, onSelect, onRole, onBreak, onHire, on
           return (
             <li key={c.id} className={`crew ${sel ? 'sel' : ''}`} style={{ '--c': r.color, '--d': r.dark } as React.CSSProperties}>
               <button className="crew-head" onClick={() => onSelect(c.id)} onPointerDown={(e) => { if (e.pointerType === 'mouse' || (e.target as Element).closest('.crew-grip')) onDrag(c.id, e); }} aria-expanded={sel}>
-                <span className="crew-grip" title="Drag onto a job or the floor"><Avatar look={c.look} role={c.role} tired={c.stamina < 22} /><em>{c.level}</em></span>
+                <span className="crew-grip" title="직무나 매장으로 끌어다 놓기"><Avatar look={c.look} role={c.role} tired={c.stamina < 22} /><em>{c.level}</em></span>
                 <span className="crew-info">
                   <span className="crew-name"><b>{c.name}</b><span className="crew-role"><Icon name={c.role} size={13} width={2.6} />{r.short}</span></span>
                   <span className="crew-status">{c.status}</span>
@@ -43,14 +43,14 @@ export function CrewPanel({ sim, selected, onSelect, onRole, onBreak, onHire, on
               {sel && (
                 <div className="crew-more">
                   <p><b>{c.trait}</b> {TRAIT_BY_NAME[c.trait]?.desc}. {c.quirk}</p>
-                  <dl><div><dt>Speed</dt><dd>{c.speed.toFixed(2)}</dd></div><div><dt>Stamina</dt><dd>{Math.round(c.stamina)}</dd></div><div><dt>Level</dt><dd>{c.level}</dd></div><div><dt>Wage</dt><dd>${c.wage}/hr</dd></div></dl>
+                  <dl><div><dt>속도</dt><dd>{c.speed.toFixed(2)}</dd></div><div><dt>스태미나</dt><dd>{Math.round(c.stamina)}</dd></div><div><dt>레벨</dt><dd>{c.level}</dd></div><div><dt>시급</dt><dd>${c.wage}/시간</dd></div></dl>
                   <div className="crew-roles">
                     {ROLES.map((x, i) => (
                       <button key={x.id} data-role={x.id} className={x.id === c.role ? 'on' : ''} style={{ '--c': x.color, '--d': x.dark } as React.CSSProperties} onClick={() => onRole(c.id, x.id)} title={`${x.name} (${i + 1})`} aria-label={x.name}>
                         <Icon name={x.id} size={17} width={2.4} />
                       </button>
                     ))}
-                    <button className={`brk ${resting ? 'on' : ''}`} onClick={() => onBreak(c.id)}><Icon name="coffee" size={16} width={2.4} />{resting ? 'Recall' : 'Break'}</button>
+                    <button className={`brk ${resting ? 'on' : ''}`} onClick={() => onBreak(c.id)}><Icon name="coffee" size={16} width={2.4} />{resting ? '복귀' : '휴식'}</button>
                   </div>
                 </div>
               )}
@@ -58,7 +58,7 @@ export function CrewPanel({ sim, selected, onSelect, onRole, onBreak, onHire, on
           );
         })}
       </ul>
-      <h3 className="panel-h">Applicants <span>{sim.crew.length}/{MAX_CREW} on the crew</span></h3>
+      <h3 className="panel-h">지원자 <span>{sim.crew.length}/{MAX_CREW}명 근무 중</span></h3>
       <ul className="hires">
         {sim.candidates.map((k, i) => (
           <li key={k.name}>
@@ -66,12 +66,12 @@ export function CrewPanel({ sim, selected, onSelect, onRole, onBreak, onHire, on
             <span className="crew-info">
               <b>{k.name}</b>
               <span className="hire-trait">{k.trait}: {TRAIT_BY_NAME[k.trait].desc}</span>
-              <span className="crew-status">Speed {k.speed.toFixed(2)}, ${k.wage}/hr{k.level > 1 ? `, level ${k.level}` : ''}</span>
+              <span className="crew-status">속도 {k.speed.toFixed(2)}, ${k.wage}/시간{k.level > 1 ? `, 레벨 ${k.level}` : ''}</span>
             </span>
-            <button className="buy" disabled={sim.bank < k.fee || sim.crew.length >= MAX_CREW} onClick={() => onHire(i)} aria-label={`Hire ${k.name} for $${k.fee}`}><span>Hire</span>${k.fee}</button>
+            <button className="buy" disabled={sim.bank < k.fee || sim.crew.length >= MAX_CREW} onClick={() => onHire(i)} aria-label={`Hire ${k.name} for $${k.fee}`}><span>고용</span>${k.fee}</button>
           </li>
         ))}
-        {!sim.candidates.length && <li className="empty">No more applicants today. New ones arrive next shift.</li>}
+        {!sim.candidates.length && <li className="empty">오늘은 더 이상 지원자가 없어요. 다음 교대에 새로 옵니다.</li>}
       </ul>
     </>
   );
@@ -93,7 +93,7 @@ export function UpgradePanel({ sim, onBuy, shopOnly = false }: { sim: Simulation
               <span>{u.desc}</span>
             </span>
             {cost === null
-              ? <span className="up-done"><Icon name="check" size={16} width={3} />Installed</span>
+              ? <span className="up-done"><Icon name="check" size={16} width={3} />설치 완료</span>
               : <button className="buy wide" disabled={short || cooling} onClick={() => onBuy(u.id)}><span>{cooling ? `Brewing, ${Math.ceil(sim.coffeeCooldown)}s` : short ? `Need ${dollars(Math.ceil(cost - sim.bank))} more` : u.next[u.id === 'coffee' ? 0 : lvl]}</span>${cost}</button>}
           </li>
         );
@@ -106,9 +106,9 @@ export function LogPanel({ sim, onAct, onLocate }: { sim: Simulation; onAct: (id
   const open = sim.orders.filter((o) => o.state === 'open').sort((a, b) => a.timeLeft - b.timeLeft);
   return (
     <>
-      <h3 className="panel-h">Needs you now</h3>
-      {sim.events.length ? <EventCards sim={sim} limit={8} onAct={onAct} onLocate={onLocate} /> : <p className="empty">Nothing on fire. Say hello to a shopper while it lasts.</p>}
-      <h3 className="panel-h">Online orders <span>{sim.orders.filter((o) => o.state === 'staged').length}/{sim.stagingCap} racks used</span></h3>
+      <h3 className="panel-h">지금 필요한 일</h3>
+      {sim.events.length ? <EventCards sim={sim} limit={8} onAct={onAct} onLocate={onLocate} /> : <p className="empty">급한 건 없어요. 이럴 때 손님에게 인사라도 하세요.</p>}
+      <h3 className="panel-h">온라인 주문 <span>{sim.orders.filter((o) => o.state === 'staged').length}/{sim.stagingCap} racks used</span></h3>
       {open.length ? (
         <ul className="orders">
           {open.map((o) => (
@@ -116,15 +116,15 @@ export function LogPanel({ sim, onAct, onLocate }: { sim: Simulation; onAct: (id
               <b>{o.customer}</b>
               <span className="pips">{o.items.map((d, i) => <i key={i} title={DEPTS[d].name} className={i < o.picked ? 'got' : ''} style={{ '--c': DEPTS[d].color } as React.CSSProperties} />)}</span>
               <span className="who">{o.crew !== null ? sim.crew.find((c) => c.id === o.crew)?.name.split(' ')[0] : 'Unassigned'}</span>
-              <span className="sla">{o.late ? 'Late' : `${Math.ceil(o.timeLeft)}s`}</span>
+              <span className="sla">{o.late ? '지연' : `${Math.ceil(o.timeLeft)}s`}</span>
             </li>
           ))}
         </ul>
-      ) : <p className="empty">No open pickups.</p>}
-      <h3 className="panel-h">Shift log</h3>
+      ) : <p className="empty">대기 중인 픽업이 없어요.</p>}
+      <h3 className="panel-h">교대 기록</h3>
       <ul className="log">
         {sim.log.map((l) => <li key={l.id} className={l.tone}><time>{l.clock}</time><span>{l.text}</span></li>)}
-        {!sim.log.length && <li><time>{sim.clock}</time><span>The doors just opened.</span></li>}
+        {!sim.log.length && <li><time>{sim.clock}</time><span>문을 막 열었습니다.</span></li>}
       </ul>
     </>
   );

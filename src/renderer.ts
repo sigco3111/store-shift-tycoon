@@ -340,7 +340,7 @@ export class Renderer {
     this.add(19.8, () => {
       box(c, '#dfeaf0', 19.1, 0.05, 0.85, 0.75, 38);
       faceY(c, '#2f86c9', 19.1, 19.95, 0.803, 20, 34);
-      planeText(c, 'ICE', 19.52, 0.81, 27, 'y', `800 11px ${FONT}`, '#fff');
+      planeText(c, '얼음', 19.52, 0.81, 27, 'y', `800 11px ${FONT}`, '#fff');
     });
 
     // Registers
@@ -357,7 +357,7 @@ export class Renderer {
       this.add(l.lx + 10.85, () => drawLaneLight(c, l.lx, l.id + 1, l.checkId !== null ? 'check' : l.cashier !== null ? 'open' : 'closed', t));
     }
     if (sim.kiosks.length < 4) this.add(sim.kiosks.length ? 25.2 : 27, () => {
-      if (!sim.kiosks.length) { drawComingSoon(c); planeText(c, 'SELF-CHECKOUT', 15.5, 11.3, 0, 'floor', `800 12px ${FONT}`, 'rgba(120,80,50,.55)'); planeText(c, 'COMING SOON', 15.5, 11.8, 0, 'floor', `800 9px ${FONT}`, 'rgba(120,80,50,.5)'); }
+      if (!sim.kiosks.length) { drawComingSoon(c); planeText(c, '셀프 계산대', 15.5, 11.3, 0, 'floor', `800 12px ${FONT}`, 'rgba(120,80,50,.55)'); planeText(c, '오픈 예정', 15.5, 11.8, 0, 'floor', `800 9px ${FONT}`, 'rgba(120,80,50,.5)'); }
     });
     for (const k of sim.kiosks) this.add(k.x + k.y, () => drawKiosk(c, k.x, k.y, k.customer !== null, t, k.x < 15.5));
 
@@ -397,7 +397,7 @@ export class Renderer {
         c.beginPath(); c.moveTo(ix(x, 15.42), iy(x, 15.42, 24)); c.lineTo(ix(x + 1, 15.42), iy(x + 1, 15.42, 24)); c.stroke();
       });
     }
-    for (const [x, label, col] of [[4, 'ENTER', '#2c7a56'], [10, 'EXIT', '#c2412b']] as const) {
+    for (const [x, label, col] of [[4, '입구', '#2c7a56'], [10, '출구', '#c2412b']] as const) {
       const near = [...sim.customers, ...sim.crew].some((p) => Math.abs(p.x - x - 1) < 1.3 && Math.abs(p.y - 15.4) < 1.3);
       const slide = near ? 0.72 : 0.06;
       this.add(x + 15.6, () => box(c, '#dfe5e6', x - 0.06, 15.3, 0.12, 0.24, 52));
@@ -451,7 +451,7 @@ export class Renderer {
         const full = sim.corrals[i] >= CORRAL_CAP - 1;
         box(c, '#aeb8be', k.x + 0.5, 22.8, 0.08, 0.08, 48);
         faceY(c, full ? '#e2492f' : '#2c7a56', k.x - 0.05, k.x + 1.1, 22.9, 36, 52);
-        planeText(c, full ? 'FULL' : 'CARTS', k.x + 0.53, 22.91, 44, 'y', `800 9px ${FONT}`, '#fff');
+        planeText(c, full ? '가득' : '카트', k.x + 0.53, 22.91, 44, 'y', `800 9px ${FONT}`, '#fff');
       });
     });
     for (const x of [-0.6, 8.6, 19.2]) this.add(x + 20.2, () => {
@@ -638,11 +638,11 @@ export class Renderer {
     const ratio = (d: Dept) => sim.stock[d] / DEPTS[d].max;
     const at: Record<Dept, [number, number, number]> = { produce: [1.6, 4.3, 44], bakery: [3.6, 0.5, 30], dairy: [14, 0.8, 30], dry: [9.5, 4.2, 66], frozen: [17, 4, 42] };
     for (const d of DEPT_IDS) this.sign(at[d][0], at[d][1], at[d][2], DEPTS[d].name, DEPTS[d].color, ratio(d), ratio(d) < 0.22);
-    this.sign(18.3, 14.4, 4, 'Cold Staging', '#2f6d9c', null);
-    this.sign(1.4, 11.2, 48, `Go-Backs ${sim.goBacks.length}`, '#a87508', null, sim.goBacks.length > GOBACK_OVERFLOW);
-    this.sign(1.7, 14.4, 36, `Carts ${sim.bay}/${CART_FLEET}`, '#5b6670', null, sim.bay < 4);
-    this.sign(22.3, 0.6, 58, 'Delivery Dock', '#6b665a', null);
-    if (sim.kiosks.length) this.sign(15.5, 9.9, 62, 'Express', '#2f9a5d', null);
+    this.sign(18.3, 14.4, 4, '콜드 스테이징', '#2f6d9c', null);
+    this.sign(1.4, 11.2, 48, `되돌림 ${sim.goBacks.length}`, '#a87508', null, sim.goBacks.length > GOBACK_OVERFLOW);
+    this.sign(1.7, 14.4, 36, `카트 ${sim.bay}/${CART_FLEET}`, '#5b6670', null, sim.bay < 4);
+    this.sign(22.3, 0.6, 58, '하역장', '#6b665a', null);
+    if (sim.kiosks.length) this.sign(15.5, 9.9, 62, '간편 계산', '#2f9a5d', null);
 
     // Online tickets with SLA rings, stacked over the racks
     const open = sim.orders.filter((o) => o.state === 'open').slice(0, 8);
@@ -714,7 +714,7 @@ export class Renderer {
       const z = zoneAt(view.dragPoint);
       if (z) {
         const p = this.toScreen(z.x + z.w / 2, z.y + z.h / 2, 20);
-        const label = z.role === 'break' ? 'Take a break' : `${z.name}: ${z.id.startsWith('lane') ? 'Register crew' : ROLE_BY_ID[z.role].short}`;
+        const label = z.role === 'break' ? '휴식 보내기' : `${z.name}: ${z.id.startsWith('lane') ? '계산대 직원' : ROLE_BY_ID[z.role].short}`;
         c.font = `800 13px ${FONT}`;
         const w = c.measureText(label).width + 22;
         c.fillStyle = '#2b2119'; roundRect(c, p.x - w / 2, p.y - 13, w, 26, 8); c.fill();
