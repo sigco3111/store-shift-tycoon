@@ -68,7 +68,7 @@ export function CrewPanel({ sim, selected, onSelect, onRole, onBreak, onHire, on
               <span className="hire-trait">{k.trait}: {TRAIT_BY_NAME[k.trait].desc}</span>
               <span className="crew-status">속도 {k.speed.toFixed(2)}, ${k.wage}/시간{k.level > 1 ? `, 레벨 ${k.level}` : ''}</span>
             </span>
-            <button className="buy" disabled={sim.bank < k.fee || sim.crew.length >= MAX_CREW} onClick={() => onHire(i)} aria-label={`Hire ${k.name} for $${k.fee}`}><span>고용</span>${k.fee}</button>
+            <button className="buy" disabled={sim.bank < k.fee || sim.crew.length >= MAX_CREW} onClick={() => onHire(i)} aria-label={`$${k.fee}에 ${k.name} 고용`}><span>고용</span>${k.fee}</button>
           </li>
         ))}
         {!sim.candidates.length && <li className="empty">오늘은 더 이상 지원자가 없어요. 다음 교대에 새로 옵니다.</li>}
@@ -94,7 +94,7 @@ export function UpgradePanel({ sim, onBuy, shopOnly = false }: { sim: Simulation
             </span>
             {cost === null
               ? <span className="up-done"><Icon name="check" size={16} width={3} />설치 완료</span>
-              : <button className="buy wide" disabled={short || cooling} onClick={() => onBuy(u.id)}><span>{cooling ? `Brewing, ${Math.ceil(sim.coffeeCooldown)}s` : short ? `Need ${dollars(Math.ceil(cost - sim.bank))} more` : u.next[u.id === 'coffee' ? 0 : lvl]}</span>${cost}</button>}
+              : <button className="buy wide" disabled={short || cooling} onClick={() => onBuy(u.id)}><span>{cooling ? `추출 중, ${Math.ceil(sim.coffeeCooldown)}s` : short ? `${dollars(Math.ceil(cost - sim.bank))} 더 필요` : u.next[u.id === 'coffee' ? 0 : lvl]}</span>${cost}</button>}
           </li>
         );
       })}
@@ -108,14 +108,14 @@ export function LogPanel({ sim, onAct, onLocate }: { sim: Simulation; onAct: (id
     <>
       <h3 className="panel-h">지금 필요한 일</h3>
       {sim.events.length ? <EventCards sim={sim} limit={8} onAct={onAct} onLocate={onLocate} /> : <p className="empty">급한 건 없어요. 이럴 때 손님에게 인사라도 하세요.</p>}
-      <h3 className="panel-h">온라인 주문 <span>{sim.orders.filter((o) => o.state === 'staged').length}/{sim.stagingCap} racks used</span></h3>
+      <h3 className="panel-h">온라인 주문 <span>{sim.orders.filter((o) => o.state === 'staged').length}/{sim.stagingCap} 랙 사용</span></h3>
       {open.length ? (
         <ul className="orders">
           {open.map((o) => (
             <li key={o.id} className={o.late ? 'late' : o.timeLeft / o.total < 0.25 ? 'soon' : ''}>
               <b>{o.customer}</b>
               <span className="pips">{o.items.map((d, i) => <i key={i} title={DEPTS[d].name} className={i < o.picked ? 'got' : ''} style={{ '--c': DEPTS[d].color } as React.CSSProperties} />)}</span>
-              <span className="who">{o.crew !== null ? sim.crew.find((c) => c.id === o.crew)?.name.split(' ')[0] : 'Unassigned'}</span>
+              <span className="who">{o.crew !== null ? sim.crew.find((c) => c.id === o.crew)?.name.split(' ')[0] : '미배정'}</span>
               <span className="sla">{o.late ? '지연' : `${Math.ceil(o.timeLeft)}s`}</span>
             </li>
           ))}

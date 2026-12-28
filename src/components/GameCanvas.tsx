@@ -124,5 +124,5 @@ export function GameCanvas({ simRef, viewRef, rendererRef, rateRef, interactive,
     };
   }, [simRef, viewRef, rendererRef, rateRef]);
 
-  return <canvas ref={ref} className="floor" data-floor="1" aria-label="Live view of the supermarket floor" />;
+  return <canvas ref={ref} className="floor" data-floor="1" aria-label="매장 화면" />;
 }

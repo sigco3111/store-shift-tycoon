@@ -5,7 +5,7 @@ export const PHASES = [
   { name: '아침 오픈', end: 40, interval: 4.6 },
   { name: '점심 러시', end: 82, interval: 3.1 },
   { name: '오후 5시 혼돈', end: 138, interval: 2.35 },
-  { name: 'Close', end: SHIFT_LENGTH, interval: 6 },
+  { name: '마감', end: SHIFT_LENGTH, interval: 6 },
 ] as const;
 export const LAST_ARRIVAL = 148;
 export const CART_FLEET = 24;
@@ -27,11 +27,11 @@ export const ROLES: { id: Role; name: string; short: string; color: string; dark
 export const ROLE_BY_ID = Object.fromEntries(ROLES.map((r) => [r.id, r])) as Record<Role, (typeof ROLES)[number]>;
 
 export const DEPTS: Record<Dept, { name: string; color: string; max: number; price: [number, number]; units: string }> = {
-  produce: { name: '청과', color: '#4c9f3b', max: 44, price: [7, 15], units: 'avocados' },
-  bakery: { name: '베이커리', color: '#cc8430', max: 36, price: [8, 17], units: 'bread' },
-  dairy: { name: '유제품', color: '#4a90c2', max: 44, price: [8, 16], units: 'milk' },
+  produce: { name: '청과', color: '#4c9f3b', max: 44, price: [7, 15], units: '아보카도' },
+  bakery: { name: '베이커리', color: '#cc8430', max: 36, price: [8, 17], units: '빵' },
+  dairy: { name: '유제품', color: '#4a90c2', max: 44, price: [8, 16], units: '우유' },
   frozen: { name: '냉동', color: '#36a9c4', max: 38, price: [11, 21], units: '냉동 피자' },
-  dry: { name: '건식품', color: '#c2503f', max: 60, price: [7, 18], units: 'cereal' },
+  dry: { name: '건식품', color: '#c2503f', max: 60, price: [7, 18], units: '시리얼' },
 };
 export const DEPT_IDS = Object.keys(DEPTS) as Dept[];
 
@@ -82,7 +82,7 @@ export const AISLES: { n: number; x: number; y: number; dept: Dept }[] = [
 export interface Zone { id: string; name: string; x: number; y: number; w: number; h: number; role: Role | 'break'; }
 /** Drop targets on the floor. Ordered most specific first. */
 export const ZONES: Zone[] = [
-  ...LANE_X.map((x, i) => ({ id: `lane${i}`, name: `Register ${i + 1}`, x, y: 9.4, w: 2, h: 4.6, role: 'cashier' as const })),
+  ...LANE_X.map((x, i) => ({ id: `lane${i}`, name: `${i + 1}번 계산대`, x, y: 9.4, w: 2, h: 4.6, role: 'cashier' as const })),
   { id: 'break', name: '휴게 공간', x: 21, y: 5.6, w: 3.4, h: 3.4, role: 'break' },
   { id: 'staging', name: '콜드 스테이징', x: 17, y: 9.4, w: 3, h: 5.4, role: 'shopper' },
   { id: 'service', name: '되돌림 데스크', x: 0, y: 10, w: 3.6, h: 3.7, role: 'stocker' },
@@ -100,7 +100,7 @@ export const zoneAt = (p: Pt): Zone | null =>
 
 export const UPGRADES: { id: UpgradeId; name: string; costs: number[]; desc: string; next: string[] }[] = [
   { id: 'coffee', name: '직원 에너지 커피', costs: [90], desc: '모든 직원의 스태미나를 가득 채우고 16초 동안 속도를 올립니다. 산업안전 당국이 질문을 준비 중입니다.', next: ['한 라운드 내리기'] },
-  { id: 'sco', name: '간편 셀프 계산대', costs: [520, 780], desc: '계산원 없이 소량 장바구니를 처리하는 키오스크. 포장대에는 대체로 예상된 물건만 놓입니다.', next: ['키오스크 2대 설치', 'Install 2 more kiosks'] },
+  { id: 'sco', name: '간편 셀프 계산대', costs: [520, 780], desc: '계산원 없이 소량 장바구니를 처리하는 키오스크. 포장대에는 대체로 예상된 물건만 놓입니다.', next: ['키오스크 2대 설치', '키오스크 2대 더 설치'] },
   { id: 'motor', name: '전동 카트 푸셔', costs: [420], desc: '카트 열 길이가 두 배가 되고 훨씬 빠르게 밀 수 있습니다. 경적은 장식입니다.', next: ['장비 구입'] },
   { id: 'zebra', name: '지브라 스캐너', costs: [480], desc: '온라인 주문 피킹이 두 배 빨라지고 가격 확인이 자동으로 정리됩니다.', next: ['직원 지급'] },
   { id: 'staging', name: '콜드 스테이징 확장', costs: [360, 560], desc: '레벨마다 랙 자리가 늘고 픽업 타이머가 14초씩 늘어납니다.', next: ['랙 추가', '랙 더 추가'] },

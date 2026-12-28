@@ -51,8 +51,8 @@ export function TopBar({ sim, paused, speed, muted, music, onPause, onSpeed, onM
       </div>
 
       <div className="controls">
-        <div className="seg" role="group" aria-label="Game speed">
-          <button className={paused ? 'on' : ''} onClick={onPause} aria-pressed={paused} title="일시정지/재개 (Space)" aria-label={paused ? 'Resume' : '일시정지'}><Icon name={paused ? 'play' : 'pause'} size={17} width={2.8} /></button>
+        <div className="seg" role="group" aria-label="게임 속도">
+          <button className={paused ? 'on' : ''} onClick={onPause} aria-pressed={paused} title="일시정지/재개 (Space)" aria-label={paused ? '재개' : '일시정지'}><Icon name={paused ? 'play' : 'pause'} size={17} width={2.8} /></button>
           <button className={!paused && speed === 1 ? 'on' : ''} aria-pressed={!paused && speed === 1} onClick={() => onSpeed(1)}>1x</button>
           <button className={!paused && speed === 2 ? 'on' : ''} aria-pressed={!paused && speed === 2} onClick={() => onSpeed(2)}>2x</button>
         </div>
