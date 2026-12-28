@@ -27,6 +27,14 @@ export function GameCanvas({ simRef, viewRef, rendererRef, rateRef, interactive,
     const ro = new ResizeObserver(fit);
     ro.observe(canvas);
 
+    // The static store art (wall signs and floor lettering) is painted once into an offscreen
+    // cache. If that happens before the Korean web font is ready, the canvas falls back to a
+    // font without Hangul glyphs and the signs keep those boxes. Repaint when fonts arrive.
+    const repaint = () => renderer.invalidateArt();
+    const fonts = document.fonts;
+    fonts?.ready.then(repaint).catch(() => {});
+    fonts?.addEventListener?.('loadingdone', repaint);
+
     let raf = 0;
     let last = performance.now();
     const frame = (now: number) => {
@@ -115,6 +123,7 @@ export function GameCanvas({ simRef, viewRef, rendererRef, rateRef, interactive,
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      fonts?.removeEventListener?.('loadingdone', repaint);
       canvas.removeEventListener('pointerdown', down);
       canvas.removeEventListener('pointermove', move);
       canvas.removeEventListener('pointerup', up);

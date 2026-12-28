@@ -156,6 +156,13 @@ export class Renderer {
     return ['#4d6590', '#a995a8'];
   }
 
+  /** Drop cached static art so it is repainted with the fonts that are now loaded. */
+  invalidateArt() {
+    this.cache = null;
+    this.cacheScale = 0;
+    this.sprites.clear();
+  }
+
   private ensureCache(scale: number) {
     const q = Math.min(2.5, Math.ceil(scale * 2) / 2);
     if (this.cache && this.cacheScale === q) return;
